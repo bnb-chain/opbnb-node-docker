@@ -22,7 +22,11 @@ services:
       - ${PORT__OP_GETH:-8545}:8545
     volumes:
       - ./scripts/:/scripts
-      - ./jwt.txt:/jwt.txt
+      - type: bind
+        source: ./jwt.txt
+        target: /jwt.txt
+        bind:
+          create_host_path: false
       - op_geth:/geth
     <<: *logging
 
@@ -41,7 +45,11 @@ services:
       - ${PORT__OP_NODE:-8546}:8546
     volumes:
       - ./scripts/:/scripts
-      - ./jwt.txt:/jwt.txt
+      - type: bind
+        source: ./jwt.txt
+        target: /jwt.txt
+        bind:
+          create_host_path: false
       - op_node:/op_node
     <<: *logging
 

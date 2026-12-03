@@ -28,11 +28,10 @@ Follow the steps below to run your own opBNB node:
     ```
 
 3. Fill in all the `REQUIRED` parts in the `.env` file.
-4. Generate `jwt.txt` (Optional):
+4. Generate the shared `jwt.txt` file before starting the node (required).
 
-    ```
+    ```sh
     openssl rand -hex 32 > jwt.txt
-    
     ```
 
 5. Once everything is ready, use the command to start the node: `docker compose up -d`
